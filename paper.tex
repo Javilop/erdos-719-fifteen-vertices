@@ -1,0 +1,356 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={The Erdős–Sauer bound on fifteen vertices in rank three},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-fifteen-vertices}{\texttt{github.com/Javilop/erdos-719-fifteen-vertices}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Rank three on fifteen vertices}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+The Erdős–Sauer bound on\\ fifteen vertices in rank three\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+We prove the rank-three case of Erdős Problem 719 at order
+fifteen. We pack tetrahedra through one point and then pack
+on the remaining fourteen. The two averages retain a second
+moment of the number of tetrahedra through a triple. Bounding
+this moment shows, in particular, that $360$ triples on fifteen
+vertices contain $29$ edge-disjoint tetrahedra. In the rest of
+the argument we separate the points lying in a tetrahedron
+from those lying in none.
+
+\sect{1}{Results}
+Let $H$ be a simple three-uniform hypergraph with $h$ edges,
+which we call triples. A tetrahedron is a four-set carrying all
+four of its triples. Write $N$ for the number of tetrahedra,
+$m$ for the maximum number with pairwise disjoint sets of
+triples, and $\ex_3(n)$ for the maximum number of triples on
+$n$ points with no tetrahedron.
+
+\heading{Theorem 1}
+For every such $H$ on fifteen points, $h-3m\le\ex_3(15)$.
+
+Using $m$ tetrahedra and $h-4m$ single triples gives a partition
+into $h-3m$ parts. This proves the claimed case of the question
+in~\cite{er}. With~\cite[Theorem 1]{fourteen} it covers all orders
+through fifteen in rank three. The proof does not require the
+exact value of $\ex_3(15)$.
+
+\heading{Theorem 2}
+For every such $H$ on fifteen points,
+\[
+                 2816h\le 891835+4290m .
+\]
+In particular $h\ge360$ implies $m\ge29$.
+
+Sections 2 and 3 prove Theorem~2 using the block systems in
+Section 6. Theorem~1 also uses the fourteen-point result and a
+pair-cover theorem for triples from~\cite{nine}. Section 4 specifies
+both inputs.
+
+\heading{Materials}
+The source, block systems and arithmetic checks are at
+\begin{center}\repo.\end{center}
+
+\newpage
+\sect{2}{Packing in two steps}
+For a present triple $f$ let $c_f$ be the number of tetrahedra
+containing it. At a point $v$ let $L_v$ consist of the triples
+$f$ avoiding $v$ for which $f\cup\{v\}$ is a tetrahedron.
+Thus $\sum_v|L_v|=\sum_{f\in H}c_f=4N$.
+
+Choose any subfamily $P\subseteq L_v$ with no repeated pair.
+The tetrahedra obtained by adjoining $v$ to these triples are
+edge-disjoint. Remove $v$ and delete the triples in $P$.
+Exactly
+\[
+             N-|L_v|-\sum_{f\in P}(c_f-1)
+\]
+tetrahedra remain. In fact each $f$ destroys $c_f-1$ tetrahedra
+avoiding $v$, and no two triples in $P$ can occur in the same
+four-set. Any packing of survivors combines with the $|P|$
+tetrahedra through $v$.
+
+\heading{First average}
+On the other fourteen points take a uniformly relabelled copy
+of a system of $91$ four-sets with no repeated triple.
+Each four-set occurs with probability $91/\binom{14}4=1/11$.
+The expected number of survivors in the system is at most
+$m-|P|$. Rearrangement gives
+\begin{equation}
+ \sum_{f\in P}(12-c_f)\le 11m-N+|L_v| .
+ \label{eq:first}
+\end{equation}
+
+\heading{Second average}
+Now form $P$ by intersecting $L_v$ with a uniformly relabelled
+system of $28$ triples on the same fourteen points, with no
+repeated pair. Each $f\in L_v$ enters $P$ with probability
+$28/\binom{14}3=1/13$. Taking expectations in~\eqref{eq:first}
+and summing over $v$ gives
+\[
+ \sum_{f\in H} c_f(12-c_f)\le13(165m-11N).
+\]
+Here the coefficient $c_f$ counts the links $L_v$ containing
+$f$. Substituting $\sum c_f=4N$ yields
+\begin{equation}
+              191N-\sum_{f\in H}c_f^2\le2145m .
+ \label{eq:second}
+\end{equation}
+All the averaging is over permutations of fixed finite systems.
+The first bound holds separately for every choice in the second.
+
+\newpage
+\sect{3}{The second moment}
+Let $d=455-h$ count missing triples. For each of the $105$ pairs
+$i$ let $a_i$ count those containing $i$. Set
+\[
+ E=\sum_i\frac{(a_i-2)(a_i-3)}2 .
+\]
+Write $j_X$ for the number of missing triples in a four-set $X$,
+and $Z$ for the number of $X$ with $j_X=2$ or $3$.
+We have $\sum a_i=3d$ and
+$\sum_X\binom{j_X}{2}=\sum_i\binom{a_i}{2}=6d-315+E$.
+Every missing triple lies in twelve four-sets. Using
+$2(j-1)_+=\binom j2+\mathbf1_{\{2,3\}}(j)$ for $0\le j\le4$
+therefore gives
+\begin{equation}
+ N=1365-12d+\frac{6d-315+E+Z}{2}
+   =\frac{2415}{2}-9d+\frac{E+Z}{2}.
+ \label{eq:N}
+\end{equation}
+
+For $f\in H$ write
+\[
+ b_f=\sum_{X\supset f}(j_X-1)_+,\qquad
+ c_f=12-\sum_{i\subset f,\ |i|=2} a_i+b_f .
+\]
+Indeed each extension $X$ contributes $j_X$ to the sum of the
+three pair counts, and we must charge only once when it is blocked.
+Each four-set counted by $Z$ contributes exactly two to
+$\sum_{f\in H}b_f$, since $(4-j)(j-1)_+=2$ for $j=2,3$ and
+zero otherwise.
+
+Both $c_f-4$ and $c_f-4-b_f$ are at most eight.
+Factoring the difference of their squares, then applying
+Cauchy--Schwarz to the three pairs, gives
+\[
+ (c_f-4)^2\le \tfrac13\sum_{i\subset f,\ |i|=2}(8-3a_i)^2+16b_f .
+\]
+Each pair belongs to at most thirteen present triples. The identity
+$(8-3a)^2=9(a-2)(a-3)-3a+10$ now gives
+\[
+ \sum_{f\in H}(c_f-4)^2\le78E-39d+4550+32Z .
+\]
+Since $\sum c_f^2=\sum(c_f-4)^2+32N-16h$, equations
+\eqref{eq:second} and~\eqref{eq:N} imply
+\[
+\begin{aligned}
+ 2145m&\ge159N+16h-78E+39d-4550-32Z\\
+ &=389445/2-1408d+(3E+95Z)/2 .
+\end{aligned}
+\]
+Since $E,Z\ge0$, substituting $d=455-h$ proves Theorem~2.\hfill$\square$
+\newpage
+\sect{4}{A smallest failure}
+Suppose Theorem 1 fails and choose a failure on fifteen points
+with the fewest triples. Write $T=\ex_3(15)$ and $t=\ex_3(14)$.
+Then $h\ge T+3m+1$. The cyclic construction on three classes of
+size five uses all triples of type $1+1+1$ and those with two points
+in one class and one in the next. A four-set with three in one class
+misses a triple, a $2+2$ split requires both orientations, and a
+$2+1+1$ split requires both destinations from the doubled class.
+Thus $T\ge125+150=275$. Now $h\ge276+3m$, so Theorem~2 gives
+$4158m\le114619$. Substitution back into that theorem yields
+\begin{equation}
+                    m\le27,\qquad h\le357 .
+ \label{eq:caps}
+\end{equation}
+
+\heading{An increment}
+We have $T-t\ge51$. This holds immediately if $t\le224$.
+Otherwise take a tetrahedron-free system of size $t$ on fourteen
+points. A point $u$ of largest degree has degree at least
+$\lceil 3t/14\rceil\ge49$. Clone it, copying its triples onto a new point $u'$.
+At degree at least $50$, also add a single triple using both
+clones. At degree $49$, take two other points $x,y$ with $uxy$
+absent, possible since $49<\binom{13}2$. Add $uu'x$ and $uu'y$.
+Any new tetrahedron would need both clones and two common tips
+whose pair is in the link of $u$. This is impossible in both cases.
+
+\heading{Two deletions}
+Let $d_v$ be the degree in $H$. Take a maximum subfamily $P$
+of $L_v$ with no repeated pair and put $p_v=|P|$. Removing $v$
+and deleting $P$ leaves packing number at most $m-p_v$, as in
+Section 2. Applying~\cite[Theorem 1]{fourteen} on fourteen points,
+\[
+ h-d_v-p_v\le t+3(m-p_v),\qquad d_v\ge52+2p_v .
+\]
+
+Call $v$ active when $L_v$ is nonempty. For such $v$, $L_v$ has no cover by at most $2p_v$
+pairs. Otherwise delete $P$ and the triples formed
+by adjoining $v$ to these pairs, retaining all fifteen points.
+This deletes between one and $3p_v$ triples. Every remaining
+tetrahedron avoids $v$ and has no face in $P$. Minimality would
+give $h-3p_v\le T+3(m-p_v)$, a contradiction. This is the link
+argument of~\cite{dav} applied to the triples of $H$.
+
+By~\cite[Theorem 1]{nine}, every triple family of packing number
+at most nine admits a pair cover of size at most twice that number.
+Hence $p_v\ge10$ and $d_v\ge72$ at every active point.
+
+\newpage
+\sect{5}{The active points}
+Write $a$ for their number. There is a tetrahedron since $h>T$.
+Each $L_v$ uses only other active points. A balanced cut on at
+most ten points has at most twenty internal pairs, which cover all
+triples. Since the pair cover at any active point costs at least $21$, we have $a\ge12$. Also $a\ne15$ since $15\cdot72>3\cdot357$.
+
+Let $z$ count missing triples among the $a$ points. Let $B$ be the
+size of a system of four-sets with no repeated triple on these points.
+All tetrahedra lie here, so permutation averaging gives
+$N\le27\binom a4/B$. Counting on these $a$ points as in Section 3, with
+$\binom x2\ge kx-\binom{k+1}2$ for integers $x,k$, gives
+\[
+ N\ge\binom a4-(a-3)z+\tfrac12\left(3kz-\binom{k+1}2\binom a2\right).
+\]
+Using Section 6 we obtain
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$a$ & $B$ & $k$ & lower bound on $N$ & upper bound on $N$ & $z$ at least\\
+\midrule
+12&51&1&$462-15z/2$&$27\cdot495/51$&27\\
+13&65&1&$676-17z/2$&$297$&45\\
+14&91&2&$1729/2-8z$&$297$&71\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each inactive point $i$ let $G_i$ be the graph on the active
+points with edge $xy$ when $ixy\in H$. Put $r_i=|E(G_i)|$,
+$r=\sum_i r_i$. For distinct inactive points $i,j$ let $y_{ij}$
+count active $x$ with $ijx\in H$, and put $y=\sum_{i<j}y_{ij}$.
+The degree sum over the active points gives
+\begin{equation}
+                  3\left(\binom a3-z\right)+2r+y\ge72a .
+ \label{eq:active}
+\end{equation}
+
+Each triangle of $G_i$ is missing as a triple, or $i$ would be
+active. An edge $xy$ has at least $\deg x+\deg y-a$ common
+neighbours. Summing and applying Cauchy--Schwarz gives
+$3az\ge4r_i^2-a^2r_i$. Thus for any $s$, by $4(r_i-s)^2\ge0$,
+\begin{equation}
+                  (8s-a^2)r_i\le4s^2+3az .
+ \label{eq:triangle}
+\end{equation}
+If two of the $y_{ij}$ points form an edge of both $G_i$ and $G_j$,
+they form a tetrahedron with $i,j$, contradicting inactivity.
+Thus $r_i+r_j+\binom{y_{ij}}2\le2\binom a2$. Using $\binom{y_{ij}}2\ge9y_{ij}-45$ gives
+\begin{equation}
+                 r_i+r_j+9y_{ij}\le 2\binom a2+45 .
+ \label{eq:joint}
+\end{equation}
+
+\newpage
+\heading{Twelve active points}
+Equations \eqref{eq:active} and~\eqref{eq:joint}, the latter
+summed over the three pairs, give $2r+y\ge204+3z$ and
+$2r+9y\le531$. Summing~\eqref{eq:triangle} with $s=42$ gives
+$192r\le21168+108z$. Hence $15z-132\le8y\le327-3z$,
+impossible for $z\ge27$.
+
+\heading{Thirteen active points}
+Now $2r+y\ge78+3z$ and $r+9y\le201$, so $17y\le324-3z$.
+With $s=51$, equation~\eqref{eq:triangle} gives
+$239r_i\le10404+39z$. If $z=45$, then $r_i\le\lfloor12159/239\rfloor=50$, hence
+$y\ge13$ whereas $17y\le189$. If $z\ge46$, then
+\[
+ 239y\ge239(78+3z)-4(10404+39z)>239\cdot11 ,
+\]
+whereas $17y\le186$.
+
+\heading{Fourteen active points}
+Here $y=0$. With $s=61$ we have $292r\le14884+42z$, but
+$2r\ge3z-84$. These are incompatible for $z\ge71$.
+This proves Theorem 1.\hfill$\square$
+
+\sect{6}{Block systems and verification}
+On the nonzero vectors of $\mathbb F_2^4$ the triples with sum
+zero contain each pair once. Delete one point and its seven
+triples, leaving $35-7=28$ triples on fourteen points.
+
+The four-set systems are those of~\cite[Section 10]{nine}.
+On fourteen points translate the following bases by the seven
+even residues modulo fourteen. Direct comparison gives $91$
+blocks with distinct triples. Removing zero and its blocks leaves $65$.
+\[
+\begin{array}{llll}
+(0,1,2,6)&(0,2,4,10)&(0,1,3,4)&(0,1,5,10)\\
+(0,3,7,10)&(0,1,7,8)&(0,1,9,13)&(0,1,11,12)\\
+(0,5,6,11)&(0,2,5,7)&(0,2,9,11)&(0,3,6,9)\\
+(1,3,5,9)
+\end{array}
+\]
+On each of two disjoint six-point sets take a one-factorization
+with the same five colours. Join any two edges of the same colour
+from different groups, giving $45$ blocks. Add, within each group,
+the three complements of the edges of one colour. Each mixed
+triple belongs to just one block and each unmixed triple to at
+most one, giving $51$ blocks.
+
+\newpage
+\heading{Checks and dependencies}
+Run \texttt{python3 ci/check.py} in the repository to build the
+block systems, verify the numerical inequalities and test the
+counting identities. No enumeration of three-uniform hypergraphs
+on fifteen points is required.
+
+Theorem~2 uses only the explicit systems on fourteen points.
+For Theorem 1 we use two previously proved results. The first
+bounds the decomposition cost on fourteen vertices. The second
+bounds the number of pairs needed to cover a triple family in
+which every packing has at most nine members. Their computer-assisted
+arguments and associated certificates are available with the
+papers~\cite{fourteen,nine}. The checks accompanying this article
+concern the new argument.
+
+\heading{Acknowledgements}
+Javi Lopez directed the work and used OpenAI Codex extensively
+in research, proof development, coding, testing and writing.
+
+\bigskip
+\begingroup\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{4pt}
+\bibitem{dav} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{nine} J. Lopez. \href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/nine.pdf}{Packing nine triples and nineteen four-sets}, 17 December 2026.
+\bibitem{fourteen} J. Lopez. \href{https://github.com/Javilop/erdos-719-fourteen-vertices/blob/b7072efdcd9248149d115a23e9cab6c6e18857bc/paper.pdf}{The Erdős–Sauer bound through fourteen vertices in rank three}, 18 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

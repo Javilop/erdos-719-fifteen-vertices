@@ -1,0 +1,10 @@
+order 12, block size 4, 51 blocks, 204 distinct faces
+order 13, block size 4, 65 blocks, 260 distinct faces
+order 14, block size 4, 91 blocks, 364 distinct faces
+order 14, block size 3, 28 blocks, 84 distinct faces
+Multiplicities, local squares, double average and coefficient identity verified.
+active points 12, z >= 27, all integral cases excluded
+active points 13, z >= 45, all integral cases excluded
+active points 14, z >= 71, all integral cases excluded
+Cyclic construction and identities checked on 15 test families.
+All 9 altered inputs rejected.
