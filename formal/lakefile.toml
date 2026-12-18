@@ -1,0 +1,12 @@
+name = "sauer719"
+version = "1.0.0"
+defaultTargets = ["Sauer719"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Sauer719"
+roots = ["Across", "Active", "Adjoin", "AllBills", "Alternatives", "AroundTriple", "AtDark", "Audit", "Augment", "Back", "Base", "BestRows", "Bill", "Bisect", "Bridge", "Broad", "Buy", "Ceiling", "CheapCut", "ChoosePoint", "Clone", "CloneGain", "CodeTable", "Cones", "ConnectedRows", "Contacts", "Costly", "Cross", "DarkBudget", "DarkEdges", "Decomposition", "DeletionTable", "Deletions", "DenseFifteen", "Divisions", "DoubleCount", "Eighty", "Extension", "Extensions", "ExteriorGraph", "ExteriorLimit", "Fifteen", "FiniteGraph", "FirstFail", "Fourteen", "Geometry", "Goodman", "Grow", "InactiveTotals", "Levels", "Limits", "Lines", "LinkFloors", "Locate", "LowerBill", "LowerFifteen", "Menus", "Minimal", "MissingInside", "Mixed", "Moments", "Moves", "Narrow", "Near", "Neighbors", "Net", "Nine", "Nineteen", "Nondiscount", "Numbers", "Obstruction", "OneMore", "Orbit", "OrderedLinks", "OrderedTransfer", "Packing", "PairVariance", "Pairings", "Pin", "Pinned", "PinnedWeight", "Positions", "Projection", "Reachable", "Relabel", "Rename", "Repeated", "ResidualCount", "Rings", "RowCovers", "SQS", "Seed", "Selection", "Shadow", "Sixteen", "SquareBound", "Squeeze", "Stable", "Statement", "Support", "Thirteen", "Threshold", "ThroughFourteen", "Tile", "Totals", "TransferTwenty", "TripleVariance", "Turan", "TuranData", "Turangap", "Twelve", "Twenty", "Twin", "TwoBooks", "TwoOutside", "TwoSides", "VertexSum", "Volume", "WeakLinks", "WeightedOrbit", "Weights"]

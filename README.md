@@ -1,6 +1,6 @@
 # The Erdős–Sauer bound on fifteen vertices in rank three
 
-[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Arithmetic checks](ci/check.py) · [Public workflow](https://github.com/Javilop/erdos-719-fifteen-vertices/actions/workflows/verify.yml)
+[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Arithmetic checks](ci/check.py) · [Lean statements](formal/Bridge.lean) · [Public workflow](https://github.com/Javilop/erdos-719-fifteen-vertices/actions/workflows/verify.yml)
 
 For a simple triple system on fifteen points, let $h$ count its triples and $m$ be the maximum number of tetrahedra sharing no triple. A tetrahedron consists of the four triples on a four-set. We prove
 
@@ -40,6 +40,32 @@ diff -u counts.txt actual.txt
 On macOS use `shasum -a 256 -c SHA256SUMS` for the first command. Tectonic can rebuild the article from `paper.tex`.
 
 The script checks every face of each design, the multiplicity identities, the local square bound, affine coefficients and the terminal integer ranges. It checks the graph constraints with the quadratic bound directly as an independent alternative to the linear estimates in the paper. It also tests the counting identities on fifteen example systems and rejects nine corrupted inputs. Those examples are regression tests. The mathematical argument for arbitrary systems is in the article. The arithmetic workflow checks the new calculations and does not rerun the previous papers.
+
+## Lean 4.33.1
+
+The [bridge](formal/Bridge.lean) gives the conclusions in terms of finite families. Its five underlying definitions match the pinned Google DeepMind source. The [comparison script](ci/upstream.py) checks those definitions and the restricted conclusion against the original problem.
+
+* `Sauer.Links.Missing.fifteen_inequality` in [DenseFifteen](formal/DenseFifteen.lean) proves the linear inequality for every triple system on fifteen points. `Sauer.Links.twenty_nine_packed` proves the existence statement for the 360-edge corollary. Neither theorem uses a finite-check hypothesis.
+* `Sauer.Links.Fifteen.gap` in [Turangap](formal/Turangap.lean) proves the extremal-number increment of at least 51 without additional hypotheses.
+* `Sauer.Links.Fifteen.numeric_fifteen` in [Fifteen](formal/Fifteen.lean) and `Sauer.Links.through_fifteen_points` in the bridge prove the cost and decomposition results under the four previously stated [finite inputs](formal/Twenty.lean). These are `NineCheck`, `LinkGraphCheck`, `CutGraphCheck` and `DeletionCheck`. The external enumerations are in the linked projects. The kernel checks the implications with the inputs as explicit premises.
+
+The formal proof averages over the 35 lines on fifteen points, intersecting each copy with the link. Restricting to the fourteen points distinct from the chosen vertex keeps 28 lines. In the second moment calculation the proof uses the squared deficit bound $(12-c_f)^2\leq 3\sum_{i\subset f}a_i^2$, where the sum runs over the three pairs in $f$. The [local bounds](formal/SquareBound.lean) and [summation](formal/TripleVariance.lean) eliminate the explicit correction variables.
+
+With Lean and Lake 4.33.1 on the path, run the following from the repository root in a fresh checkout.
+
+```sh
+python3 -B ci/upstream.py --upstream
+python3 -B ci/fetch.py
+cd formal
+lake exe cache get $(cat MathlibModules.txt)
+lake build --wfail
+lake env lean -DwarningAsError=true Audit.lean > axioms.txt
+python3 -B ../ci/upstream.py --axioms axioms.txt
+python3 -B ../ci/negative-lean.py
+lake env leanchecker --fresh -v Audit
+```
+
+The formal workflow builds 121 project modules. It checks all 551 axiom reports, accepts 33 unaltered copies of proof statements and requires the same proofs to reject 33 changes. These controls check that particular proofs depend on their statements. A failed control does not by itself disprove a stronger mathematical assertion.
 
 ## Attribution and licensing
 
